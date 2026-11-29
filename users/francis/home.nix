@@ -83,6 +83,7 @@
     sshuttle
     unzip
     pandoc
+    mr
     typst
     pkgs.pgcli
     # pkgs.unstable.mycli
