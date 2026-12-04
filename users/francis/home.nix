@@ -82,7 +82,7 @@
     pandoc
     typst
     pkgs.pgcli
-    pkgs.mycli
+    # pkgs.unstable.mycli
     pkgs.litecli
     sqlite
     nix-index

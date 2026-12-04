@@ -85,7 +85,7 @@ in {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.supportedFilesystems = [ "ntfs" ];
-  boot.binfmt.emulatedSystems = [ "aarch64-linux" "wasm32-wasi" ];
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
   systemd.services.zfs-mount.enable = false;
 
