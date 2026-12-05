@@ -1,6 +1,8 @@
 { lib, pkgs, ... }:
 
 {
+  imports = [ ./begyn-internal-ca.nix ];
+
   boot.tmp.cleanOnBoot = true;
   boot.tmp.useTmpfs = true;
   systemd.services.nix-daemon = {

@@ -32,6 +32,15 @@
     value = "unlimited";
   }];
 
+  # Firefox keeps its own trust store and ignores security.pki, so the
+  # begyn.internal root goes in via policy. Enabling the module is what writes
+  # /etc/firefox/policies/policies.json (also needed for the eid policy), which
+  # every Firefox build reads, firefox-bin from home-manager included.
+  programs.firefox = {
+    enable = true;
+    policies.Certificates.Install = [ "${../pki/begyn-internal-root.crt}" ];
+  };
+
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "client";

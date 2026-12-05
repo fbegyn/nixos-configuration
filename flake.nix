@@ -145,6 +145,7 @@
           })
           basePackages
           agenix.darwinModules.age
+          ./common/begyn-internal-ca.nix
           home-manager.darwinModules.home-manager ({config, ...}: {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
