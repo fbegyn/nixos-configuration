@@ -23,6 +23,7 @@
     ./hm/configurations/nvim
     ./hm/configurations/vscode
     ./hm/configurations/direnv.nix
+    ./hm/weechat-client.nix
   ];
 
   xdg.configFile = let
@@ -46,6 +47,8 @@
     withRuby = true;
     withPython3 = true;
   };
+
+  homelab.weechatRemote.enable = true;
 
   home.sessionPath = [
     "$HOME/.go/bin"
