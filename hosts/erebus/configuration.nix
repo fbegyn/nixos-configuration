@@ -82,6 +82,8 @@ in {
     };
     casks = [
       "telegram"
+      "muesli"
+      "typewhisper"
       "google-chrome"
       "visual-studio-code"
       "orbstack"
