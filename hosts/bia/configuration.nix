@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -94,7 +94,19 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+  };
+
+  # Let the francis user on the other machines in this repo log in, over the
+  # LAN and over tailscale (port 22 is open on all interfaces below).
+  users.users.francis.openssh.authorizedKeys.keys =
+    lib.concatLists (lib.attrValues (import ../../vars/ssh-keys.nix));
+
+  # Open tailscale's UDP port so peers on the LAN connect directly instead of
+  # being relayed through DERP.
+  services.tailscale.openFirewall = true;
 
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [
