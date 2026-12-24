@@ -104,7 +104,6 @@ in {
       "lima"
       "colima"
       "incus"
-      "llama.cpp"
       "fish"
       "bash"
       "mr"
