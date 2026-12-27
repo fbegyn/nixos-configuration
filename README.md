@@ -14,6 +14,7 @@ Flake for my NixOS machines, my Mac (nix-darwin) and standalone home-manager.
 | `users/`    | User accounts (`users/default.nix`) and home-manager config (`users/francis/`) |
 | `pkgs/`, `overlays/` | Local packages (exposed as `pkgs.fbegyn.*`) and overlays       |
 | `lib/`      | Helpers for proxmox containers and hosting                              |
+| `pki/`      | `begyn.internal` root CA, and [how to trust it on iOS and Android](pki/README.md) |
 | `secrets/`  | agenix `.age` files and git-crypt encrypted Nix files                   |
 | `attic/`    | Unused modules kept for reference; not evaluated                        |
 
