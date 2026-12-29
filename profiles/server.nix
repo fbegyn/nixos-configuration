@@ -1,4 +1,4 @@
-# Shared baseline for the headless machines (eos, selene, nix-builder-01).
+# Shared baseline for the servers (eos, selene, editor-01).
 { ... }:
 
 {

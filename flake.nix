@@ -247,6 +247,9 @@
       selene = mkMachine [
         ./hosts/selene/configuration.nix
       ];
+      editor-01 = mkMachine [
+        ./hosts/editor-01/configuration.nix
+      ];
     };
     packages.x86_64-linux = {
       geras-format = (nixpkgs.legacyPackages.x86_64-linux.writeShellScriptBin "format" ''

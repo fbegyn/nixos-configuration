@@ -167,6 +167,17 @@ in {
     };
     optimise.automatic = true;
     buildMachines = [
+      {
+        # The daemon connects as root, which can't use Secretive: it needs its
+        # own key on disk and editor-01's host key in root's known_hosts.
+        hostName = "editor-01";
+        protocol = "ssh-ng";
+        systems = [ "x86_64-linux" ];
+        sshUser = "nix-ssh";
+        sshKey = "/var/root/.ssh/editor-01-builder";
+        maxJobs = 4;
+        supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
+      }
     ];
     settings = {
       sandbox = false;
@@ -190,7 +201,7 @@ in {
       extra-nix-path = nixpkgs=flake:nixpkgs
       bash-prompt-prefix = (nix:$name)\040
     '' + lib.optionalString (pkgs.system == "aarch64-darwin") ''
-      extra-platforms = x86_64-darwin x86_64-linux aarch64-linux
+      extra-platforms = x86_64-darwin
     '';
   };
 }

@@ -8,7 +8,7 @@ Flake for my NixOS machines, my Mac (nix-darwin) and standalone home-manager.
 |-------------|-------------------------------------------------------------------------|
 | `flake.nix` | Inputs, overlays and the `mkMachine` / `mkMac` / `mkHome` builders       |
 | `hosts/`    | One directory per machine (`configuration.nix` + hardware config)       |
-| `profiles/` | Shared baselines: `workstation.nix` (bia, ania, geras), `server.nix` (eos, selene, nix-builder-01) |
+| `profiles/` | Shared baselines: `workstation.nix` (bia, ania, geras), `server.nix` (eos, selene, editor-01) |
 | `common/`   | Opt-in NixOS modules; `common/default.nix` is applied to every NixOS host |
 | `services/` | Self-hosted service modules (prometheus, postgres, blocky, ...)         |
 | `users/`    | User accounts (`users/default.nix`) and home-manager config (`users/francis/`) |
@@ -20,7 +20,7 @@ Flake for my NixOS machines, my Mac (nix-darwin) and standalone home-manager.
 
 ## Hosts
 
-- NixOS: `bia`, `ania`, `geras` (workstations), `eos`, `selene`, `nix-builder-01`, `zima432`
+- NixOS: `bia`, `ania`, `geras` (workstations), `eos`, `selene`, `editor-01` (remote development VM), `zima432`
 - nix-darwin: `erebus`
 - home-manager: `francis-linux`, `francis-mac`, `vib-mac`
 
