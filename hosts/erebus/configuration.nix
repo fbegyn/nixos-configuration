@@ -128,6 +128,7 @@ in {
   # launchd.user.envVariables.PATH = config.environment.systemPath;
 
   imports = [
+    ../../common/nix-builder.nix
     ../../users/francis/variables.nix
   ];
 
@@ -176,11 +177,13 @@ in {
         sshUser = "nix-ssh";
         sshKey = "/var/root/.ssh/editor-01-builder";
         maxJobs = 4;
+        speedFactor = 1; # nix-builder-01 goes first (common/nix-builder.nix)
         supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
       }
     ];
     settings = {
       sandbox = false;
+      builders-use-substitutes = true;
       substituters = [
         "https://fbegyn-personal.cachix.org"
         "https://nix-community.cachix.org"

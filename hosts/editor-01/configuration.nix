@@ -48,8 +48,8 @@ in {
       };
       "30-lan" = {
         matchConfig.Name = "en*";
-        address = [ "10.5.1.22/24" ];
-        routes = [ { Gateway = "10.5.1.5"; } ];
+        address = [ "10.5.1.23/24" ];
+        routes = [ { Gateway = "10.5.1.1"; } ];
         networkConfig.DHCP = "ipv6";
         linkConfig.RequiredForOnline = "carrier";
       };

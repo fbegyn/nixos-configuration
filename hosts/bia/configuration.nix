@@ -13,9 +13,14 @@
     ../../common/nvidia.nix
     ../../common/steam.nix
     ../../common/scanner.nix
+    ../../common/nix-builder.nix
     # ../../common/rtlsdr.nix
 
   ];
+  # faster than the builder, so only offload on request:
+  # nix build --builders @/etc/nix/machines ...
+  nix.distributedBuilds = lib.mkForce false;
+
   home-manager.users.francis= {
     imports = [
       ../../users/francis/hm/configurations/udiskie.nix

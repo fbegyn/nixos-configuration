@@ -18,6 +18,7 @@
     ../../common/networkmanager.nix
     ../../common/steam.nix
     ../../common/virt.nix
+    ../../common/nix-builder.nix
 
     ../../users/francis/yubikey.nix
 
