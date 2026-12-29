@@ -11,6 +11,8 @@ let
   app-01 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ17ijpDXRzRqYpXRNUjDs9ZtdVmwhY5/N16aooOypPI";
   proxy-01 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDhtr0TU/pPOFsJWRZgVpqFs+Frhee2/5hwb1gF35xck";
   infra-01 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOKmvJ1IOOQrCCZrD7wTgiMgPEBS71oY5CpCnrYLBCCj";
+  # not in systems: it only gets its own secrets
+  editor-01 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHAEj1F2v76InE6WKLOZR5HF+Y5UaHrVhKsGVCI3FcV";
   systems = [ bia selene hosting-01 mail-01 app-01 proxy-01 infra-01 ];
 in
 {
@@ -29,6 +31,8 @@ in
 
   "secrets/services/alertmanager-env.age".publicKeys = users ++ systems;
   "secrets/services/oauth2-proxy-cookie.age".publicKeys = users ++ systems;
+  "secrets/services/oauth2-proxy-editor/client-secret.age".publicKeys = users ++ [ editor-01 ];
+  "secrets/services/oauth2-proxy-editor/cookie.age".publicKeys = users ++ [ editor-01 ];
   "secrets/services/transmission-credentials.age".publicKeys = users ++ systems;
   "secrets/services/hass-dcf.age".publicKeys = users ++ systems;
   "secrets/services/hass-dco.age".publicKeys = users ++ systems;

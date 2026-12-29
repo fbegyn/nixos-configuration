@@ -88,6 +88,7 @@
         website = final.callPackage ./pkgs/fbegyn/website.nix {};
         f1multiviewer = final.callPackage ./pkgs/fbegyn/f1multiviewer.nix {};
         brother-hll2375dw-driver = final.callPackage ./pkgs/brother/drivers/hll2375dw-cups.nix {};
+        kasmvnc = final.callPackage ./pkgs/kasmvnc {};
       };
     };
     lix-overlay = final: prev: {

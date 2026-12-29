@@ -1,5 +1,6 @@
-# Remote development workstation: CLI editors over SSH/mosh, and a single-user
-# XFCE session over RDP on tailscale.
+# Remote development workstation: CLI editors over SSH/mosh, and in the browser an
+# XFCE desktop (editor.francis.begyn.internal) and VS Code
+# (vscode.francis.begyn.internal).
 { lib, pkgs, ... }:
 
 let
@@ -9,6 +10,8 @@ in {
     ./hardware-configuration.nix
     ./disko.nix
     ./desktop.nix
+    ./code-server.nix
+    ./web.nix
     ./nix-builder.nix
 
     ../../profiles/server.nix
@@ -21,14 +24,14 @@ in {
   networking = {
     hostName = "editor-01";
     useDHCP = false;
-    nameservers = [ "1.1.1.1" "8.8.8.8" ];
-    # SSH is open everywhere (services.openssh.openFirewall). Everything else is
-    # only reachable over tailscale.
+    # only resolvers that know begyn.internal: blocky, then knot-resolver
+    nameservers = [ "10.5.1.1" "10.5.1.101" ];
+    # SSH is open everywhere (services.openssh.openFirewall). HTTP(S) is open to
+    # the trusted VLANs and tailscale (./web.nix), the rest only to tailscale.
     firewall = {
       enable = true;
       interfaces."tailscale0" = {
         allowedTCPPorts = [
-          3389 # RDP
           9100 # prometheus node exporter
         ];
         allowedUDPPortRanges = [ { from = 60000; to = 61000; } ]; # mosh
