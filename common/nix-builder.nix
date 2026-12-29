@@ -25,7 +25,5 @@
     };
   };
 
-  # TODO: the builder's host key, once the container exists. Without it the
-  # nix daemon refuses to connect.
-  # programs.ssh.knownHosts."nix-builder-01.begyn.internal".publicKey = "ssh-ed25519 ...";
+  programs.ssh.knownHosts."nix-builder-01.begyn.internal".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHWcsjnMyZ4sOX63VrglzvxSDTCrGJXz+gp0R1y8hQm9 root@nix-builder-01";
 }
