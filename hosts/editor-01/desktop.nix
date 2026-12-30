@@ -206,4 +206,14 @@ in {
     enable = true;
     policies.Certificates.Install = [ "${../../pki/begyn-internal-root.crt}" ];
   };
+
+  home-manager.users.francis = { config, ... }: {
+    programs.ghostty = {
+      enable = true;
+      # in the binary cache, unlike the flake's overlay
+      package = pkgs.unstable.ghostty;
+    };
+    xdg.configFile."ghostty/config".source = config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/nixos-configuration/users/francis/hm/configurations/ghostty/config";
+  };
 }
