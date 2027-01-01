@@ -132,6 +132,17 @@ in {
   launchd.daemons.nix-daemon.serviceConfig.EnvironmentVariables.PATH =
     "${pkgs.unstable.openssh}/bin:/usr/bin:/bin:/usr/sbin:/sbin";
 
+  # Reuse connections to the homelab: Secretive sometimes drops a request, and
+  # ssh then has no key (https://github.com/maxgoedjen/secretive/issues/863).
+  # Only for francis, the nix-daemon's connections to the builders stay separate.
+  programs.ssh.extraConfig = ''
+    Match localuser francis host *.begyn.internal,10.5.1.*,100.*,*-01,*-02
+      ControlMaster auto
+      ControlPath ~/.ssh/control.d/cm-%C
+      ControlPersist 10m
+    Match all
+  '';
+
   imports = [
     ../../common/homelab-known-hosts.nix
     ../../common/homelab-ssh-login.nix
