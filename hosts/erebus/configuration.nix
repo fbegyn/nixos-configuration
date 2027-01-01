@@ -127,7 +127,13 @@ in {
   # launchd config
   # launchd.user.envVariables.PATH = config.environment.systemPath;
 
+  # The daemon runs the first ssh in its PATH to reach the builders, and they
+  # only offer a post-quantum host key, which Apple's ssh doesn't know.
+  launchd.daemons.nix-daemon.serviceConfig.EnvironmentVariables.PATH =
+    "${pkgs.unstable.openssh}/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+
   imports = [
+    ../../common/homelab-known-hosts.nix
     ../../common/homelab-ssh-login.nix
     ../../common/nix-builder.nix
     ../../users/francis/variables.nix
@@ -171,7 +177,7 @@ in {
     buildMachines = [
       {
         # The daemon connects as root, which can't use Secretive: it needs its
-        # own key on disk and editor-01's host key in root's known_hosts.
+        # own key on disk.
         hostName = "editor-01";
         protocol = "ssh-ng";
         systems = [ "x86_64-linux" ];

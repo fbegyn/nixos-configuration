@@ -4,6 +4,8 @@
   imports = [
     ./begyn-internal-ca.nix
     ./begyn-internal-ssh-ca.nix
+    ./homelab-known-hosts.nix
+    ./ssh-host-keys.nix
   ];
 
   boot.tmp.cleanOnBoot = true;
