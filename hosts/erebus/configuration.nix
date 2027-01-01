@@ -128,6 +128,7 @@ in {
   # launchd.user.envVariables.PATH = config.environment.systemPath;
 
   imports = [
+    ../../common/homelab-ssh-login.nix
     ../../common/nix-builder.nix
     ../../users/francis/variables.nix
   ];

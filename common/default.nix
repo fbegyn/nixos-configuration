@@ -1,7 +1,10 @@
 { lib, pkgs, ... }:
 
 {
-  imports = [ ./begyn-internal-ca.nix ];
+  imports = [
+    ./begyn-internal-ca.nix
+    ./begyn-internal-ssh-ca.nix
+  ];
 
   boot.tmp.cleanOnBoot = true;
   boot.tmp.useTmpfs = true;

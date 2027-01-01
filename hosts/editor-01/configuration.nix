@@ -15,6 +15,7 @@ in {
     ./nix-builder.nix
 
     ../../profiles/server.nix
+    ../../common/homelab-ssh-login.nix
     ../../common/virt.nix
   ];
 

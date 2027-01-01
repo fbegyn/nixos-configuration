@@ -7,6 +7,7 @@
     ../common/eid.nix
     ../common/fonts.nix
     ../common/gpg.nix
+    ../common/homelab-ssh-login.nix
     ../common/ios.nix
     ../common/moonlander.nix
     ../common/network-tools.nix
